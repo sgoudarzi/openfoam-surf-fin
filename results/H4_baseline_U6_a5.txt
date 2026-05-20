@@ -1,0 +1,22 @@
+FCS H4 Center Fin baseline (production geometry, FCS data sheet)
+  Base:  111.76 mm
+  Depth: 117.09 mm
+  Sweep: 37.2 deg
+  Planform: elliptical raked, area = 9406 mm^2
+  Foil: NACA 0009 at base -> NACA 0006 at tip
+  AR: 1.46
+
+OpenFOAM v2512, simpleFoam, k-omega SST, seawater (nu = 1.19e-6 m^2/s)
+Mesh: ~1.3M cells, 47878 STL triangles, watertight
+Layer coverage: 97.4% on fin patch, 6 prism layers
+y+ on fin: avg 14, max 123 (log-law range)
+Convergence: 2500 SIMPLE iterations, residuals ~1e-8
+
+Single-point baseline at U = 6.0 m/s, alpha = 5.0 deg:
+  Cd       = 0.0205
+  Cl       = 0.0491
+  L/D      = 2.40
+  CmPitch  = -0.0139
+
+See ../docs/methodology.md for full solver settings and known limitations.
+See polar.csv for the full -10..+10 deg polar.

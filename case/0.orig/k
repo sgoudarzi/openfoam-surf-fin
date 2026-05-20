@@ -1,0 +1,44 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Inlet TI = 5% (clean lab inflow). Real surf is Tu >= 10%; raise the
+// intensity for site-conditions studies.
+// k = 1.5 * (TI * Uinf)^2  =  1.5 * (0.05 * 6)^2 = 0.135 m^2/s^2
+
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 0.135;
+
+boundaryField
+{
+    inlet
+    {
+        type            turbulentIntensityKineticEnergyInlet;
+        intensity       0.05;
+        value           uniform 0.135;
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 0.135;
+        value           uniform 0.135;
+    }
+    fin
+    {
+        // continuous wall treatment, valid for y+ from 1 to ~200
+        type            kLowReWallFunction;
+        value           uniform 1e-10;
+    }
+    boardPlane    { type slip; }
+    farfieldTop   { type slip; }
+    farfieldSides { type slip; }
+}
+
+// ************************************************************************* //

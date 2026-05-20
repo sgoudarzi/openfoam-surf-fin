@@ -1,0 +1,12 @@
+#!/bin/bash
+# Strip back to source state.
+cd "$(dirname "$0")"
+: "${WM_PROJECT_DIR:?Source your OpenFOAM bashrc first}"
+. ${WM_PROJECT_DIR}/bin/tools/CleanFunctions
+
+cleanCase
+rm -rf 0
+rm -rf constant/extendedFeatureEdgeMesh
+rm -f  constant/triSurface/fin.eMesh
+rm -rf postProcessing
+echo "Cleaned."

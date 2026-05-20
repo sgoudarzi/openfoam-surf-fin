@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Mesh generation pipeline. Run once per case; AoA runs reuse the mesh.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+blockMesh                                             | tee log.blockMesh
+surfaceFeatureExtract                                       | tee log.surfaceFeatures
+
+decomposePar -force                                   | tee log.decomposePar
+mpirun -np 12 snappyHexMesh -overwrite -parallel      | tee log.snappyHexMesh
+reconstructParMesh -constant -mergeTol 1e-6           | tee log.reconstructParMesh
+rm -rf processor*
+
+renumberMesh -overwrite                               | tee log.renumberMesh
+checkMesh -allTopology -allGeometry                   | tee log.checkMesh
+
+echo "Mesh done."
+grep -E "^\s+(cells|points|faces):" log.checkMesh | head -5

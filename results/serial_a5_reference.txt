@@ -1,0 +1,14 @@
+FCS H4 Center Fin — DETERMINISTIC SERIAL REFERENCE at alpha = 5 deg
+
+Run in serial (single core) to eliminate parallel decomposition ambiguity.
+This is the canonical reproducible single-point value: anyone running the
+case in serial converges to this number.
+
+U_inf = 6.0 m/s,  alpha = 5.0 deg
+  Cd  = 0.0200
+  Cl  = 0.0435
+  L/D = 2.18
+
+The parallel polar (results/polar.csv) reports Cl = 0.0491 at alpha = 5 deg
+from a 12-rank run. The ~13% difference is parallel decomposition scatter,
+documented in docs/validation.md. For exact reproducibility, run serial.

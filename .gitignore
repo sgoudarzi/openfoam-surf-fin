@@ -1,0 +1,26 @@
+# OpenFOAM run-time artifacts
+case/0/
+case/[1-9]*/
+case/processor*/
+case/postProcessing/
+case/constant/polyMesh/
+case/constant/extendedFeatureEdgeMesh/
+case/constant/triSurface/fin.stl
+case/constant/triSurface/fin.eMesh
+case/log.*
+case/*.foam
+case/runlog*
+
+# Outputs from polar sweeps
+surfboardFin_sweep/
+../surfboardFin_sweep/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

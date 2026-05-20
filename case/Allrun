@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Run a single (Uinf, alpha) condition in-place. Mesh must already exist.
+#
+# Usage:   ./Allrun                # defaults: Uinf=6.0, alpha=0
+#          ./Allrun 6.0 5.0        # explicit (Uinf, alpha)
+#
+# For a full polar sweep across speeds and AoAs, use scripts/runAoASweep.py
+# (or the ./sweepAoA.sh wrapper) which clones the case per condition.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+UINF=${1:-6.0}
+ALPHA=${2:-0.0}
+
+if [[ ! -d constant/polyMesh ]]; then
+    echo "constant/polyMesh missing - run ./Allmesh first." >&2
+    exit 1
+fi
+
+# Inline AoA patching: rewrites 0/U and forceCoeffs1 lift/drag dirs in
+# controlDict.  Same convention as scripts/runAoASweep.py:
+#   Ux =  Uinf*cos(a),  Uz = -Uinf*sin(a)
+#   dragDir = ( cos(a), 0, -sin(a) ),  liftDir = ( sin(a), 0, cos(a) )
+rm -rf 0
+cp -r 0.orig 0
+
+python3 - "$UINF" "$ALPHA" <<'PY'
+import math, re, sys
+from pathlib import Path
+
+Uinf  = float(sys.argv[1])
+alpha = math.radians(float(sys.argv[2]))
+Ux    =  Uinf * math.cos(alpha)
+Uz    =  Uinf * math.sin(alpha)
+drag  = ( math.cos(alpha), 0.0,  math.sin(alpha))
+lift  = (-math.sin(alpha), 0.0,  math.cos(alpha))
+
+# 0/U
+fp = Path("0/U")
+fp.write_text(re.sub(r"uniform \([^)]*\)",
+                     f"uniform ({Ux:.6f} 0 {Uz:.6f})",
+                     fp.read_text()))
+
+# system/controlDict
+fp = Path("system/controlDict")
+t  = fp.read_text()
+def patch(name, v, s):
+    return re.sub(rf"({name}\s+)\([^)]+\)",
+                  rf"\1({v[0]:.6f} {v[1]:.6f} {v[2]:.6f})", s)
+t = patch("liftDir", lift, t)
+t = patch("dragDir", drag, t)
+t = re.sub(r"(magUInf\s+)[\d.eE+\-]+;", rf"\g<1>{Uinf:.4f};", t)
+fp.write_text(t)
+
+print(f"Set Uinf={Uinf} alpha={math.degrees(alpha):.2f}deg")
+print(f"  U = ({Ux:.4f}, 0, {Uz:.4f})")
+print(f"  dragDir = ({drag[0]:.4f}, 0, {drag[2]:.4f})")
+print(f"  liftDir = ({lift[0]:.4f}, 0, {lift[2]:.4f})")
+PY
+
+potentialFoam -writephi                            | tee log.potentialFoam
+decomposePar -force                                | tee log.decomposePar
+mpirun -np 12 simpleFoam -parallel                 | tee log.simpleFoam
+reconstructPar -latestTime                         | tee log.reconstructPar
+rm -rf processor*
+
+echo "=== final forces (tail) ==="
+tail -3 postProcessing/forces1/0/force.dat       2>/dev/null \
+    || tail -3 postProcessing/forces1/0/forces.dat 2>/dev/null || true
+echo "=== final force coefficients (tail) ==="
+tail -3 postProcessing/forceCoeffs1/0/coefficient.dat 2>/dev/null || true
+
+python3 scripts/plotForces.py || true

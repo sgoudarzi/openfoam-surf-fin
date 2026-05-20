@@ -1,0 +1,111 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      snappyHexMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+castellatedMesh true;
+snap            true;
+addLayers       true;
+
+geometry
+{
+    fin
+    {
+        type triSurfaceMesh;
+        file "fin.stl";
+    }
+    nearFinBox
+    {
+        type searchableBox;
+        min (-0.10 -0.02 -0.10);
+        max ( 0.40  0.18  0.10);
+    }
+    wakeBox
+    {
+        type searchableBox;
+        min (-0.20 -0.05 -0.20);
+        max ( 1.20  0.25  0.20);
+    }
+    tipBox
+    {
+        type    box;
+        min     (-0.02 0.095 -0.02);
+        max     ( 0.20 0.118  0.02);
+    }
+};
+
+castellatedMeshControls
+{
+    maxLocalCells       2000000;
+    maxGlobalCells      8000000;
+    minRefinementCells  10;
+    nCellsBetweenLevels 3;
+    maxLoadUnbalance    0.10;
+    resolveFeatureAngle 30;
+
+    features ();
+
+
+    refinementSurfaces
+    {
+        fin
+        {
+            level (4 5);
+            patchInfo { type wall; }
+        }
+    }
+    refinementRegions
+    {
+        nearFinBox { mode inside; levels ((1E15 3)); }
+        wakeBox    { mode inside; levels ((1E15 2)); }
+        tipBox    { mode inside; levels ((1E15 6)); }
+    }
+    locationInMesh (-0.5 0.5 0.4);
+    allowFreeStandingZoneFaces true;
+}
+
+snapControls
+{
+    nSmoothPatch        3;
+    tolerance           2.0;
+    nSolveIter          50;
+    nRelaxIter          5;
+    nFeatureSnapIter    25;
+    implicitFeatureSnap false;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap true;
+}
+
+// Absolute prism sizing: target y+ ~1-5 across the U=2-10 m/s range
+addLayersControls
+{
+    relativeSizes       false;
+    expansionRatio      1.25;
+    firstLayerThickness 1e-4;
+    minThickness        1e-5;
+    layers { "fin.*" { nSurfaceLayers 6; } }
+    nGrow               0;
+    featureAngle        130;
+    slipFeatureAngle    30;
+    nRelaxIter          5;
+    nSmoothSurfaceNormals 1;
+    nSmoothNormals      3;
+    nSmoothThickness    10;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle  90;
+    nBufferCellsNoExtrude 2;
+    nLayerIter          50;
+    nRelaxedIter        20;
+}
+
+meshQualityControls { #include "meshQualityDict" }
+
+writeFlags ( scalarLevels layerSets layerFields );
+mergeTolerance 1e-6;
+// ************************************************************************* //

@@ -1,0 +1,32 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Inflow vector encodes both magnitude and angle of attack:
+//   Ux =  Uinf * cos(alpha)
+//   Uz = -Uinf * sin(alpha)
+// scripts/setupAoA.sh rewrites the tuple values for each run.
+// Placeholder below: Uinf = 6.0 m/s, alpha = 0 deg.
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (6.0 0 0);
+
+boundaryField
+{
+    inlet         { type fixedValue; value uniform (6.0 0 0); }
+    outlet        { type inletOutlet; inletValue uniform (0 0 0); value uniform (6.0 0 0); }
+    fin           { type noSlip; }
+    boardPlane    { type slip; }
+    farfieldTop   { type slip; }
+    farfieldSides { type slip; }
+}
+
+// ************************************************************************* //

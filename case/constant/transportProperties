@@ -1,0 +1,19 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      transportProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Seawater at 15 C. Adjust nu for site conditions:
+// nu ~ 1.36e-6; sea at 20 C: nu ~ 1.05e-6). Density is set in controlDict
+// force functions (rhoInf) since simpleFoam uses kinematic pressure.
+
+transportModel  Newtonian;
+nu              1.19e-06;
+
+// ************************************************************************* //
