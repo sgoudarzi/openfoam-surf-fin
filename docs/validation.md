@@ -39,13 +39,13 @@ transition model.
 For an isolated AR = 1.46 wing with 37° sweep:
 
 - 2D thin-airfoil theory:  dCₗ/dα = 2π / rad = 0.110 /deg
-- Helmbold finite-AR correction:
-  `Cl_α = 2π·AR / (2 + sqrt(AR² + 4))` = 1.84 /rad = 0.0322 /deg
-- Sweep correction (cos 37°):  0.0322 × 0.799 = 0.0257 /deg
+- Helmbold finite-AR correction (a₀ = 2π):
+  `a = a₀ / (sqrt(1 + (a₀/πAR)²) + a₀/πAR)` = 2.05 /rad = 0.0358 /deg
+- With a cos(37°) sweep factor applied to a₀: ≈ 0.034 /deg
 
-Compared to this 3D inviscid baseline of 0.026 /deg, the CFD recovers
-0.0058 / 0.0257 = **22%** of inviscid slope at this mesh and turbulence
-treatment. That's lower than the rule-of-thumb 60-80% recovery for
+Compared to the Helmbold baseline of ≈ 0.036 /deg, the CFD recovers
+0.0058 / 0.0358 ≈ **16%** of inviscid slope at this mesh and turbulence
+treatment. That's well below the rule-of-thumb 60-80% recovery for
 attached subsonic flow, and reflects the combined effect of:
 
 1. Fully-turbulent treatment of the boundary layer

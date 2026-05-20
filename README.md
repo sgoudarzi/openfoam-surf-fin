@@ -100,8 +100,9 @@ A<sub>ref</sub> = 9 406 mm², l<sub>ref</sub> = 111.76 mm, ρ<sub>ref</sub> = 10
 **Notable features**
 
 - **Lift slope** in the linear regime (−3° to +3°): dCₗ/dα ≈ 0.0058 /deg.
-  Helmbold prediction for AR = 1.46 inviscid is 0.0067 /deg; the case
-  recovers ≈ 87 % of inviscid slope.
+  Helmbold prediction for AR = 1.46 inviscid is ≈ 0.036 /deg; the case
+  recovers ≈ 16 % of inviscid slope, the expected penalty for fully
+  turbulent RANS at transitional Re (see docs/validation.md).
 - **Zero-lift offset** Cₗ(0) = +0.020. This is a *real* effect from the
   asymmetric thickness taper (NACA 0009 base → 0006 tip) creating an
   effective spanwise twist, not numerical noise.
@@ -188,7 +189,7 @@ public specs, not the manufacturer file.
 
 ## Author
 
-Sahar Goudarzi — sgoudarzi.github.io
+Sahar Goudarzi — sgoudarzi.github.io · [LinkedIn](https://linkedin.com/in/sahargoudarzi)
 
 Related repos:
 [nrel5mw-ami-openfoam](https://github.com/sgoudarzi/nrel5mw-ami-openfoam) ·
