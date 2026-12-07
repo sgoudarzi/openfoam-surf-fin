@@ -10,10 +10,9 @@ sweep, area, and depth match the manufacturer data sheet. The full case
 (mesh, solver, polar driver, post-processing) is included for direct
 reproducibility on OpenFOAM-v2512.
 
-To my knowledge this is the most rigorous open-source surfboard fin CFD
-reference available — the only other surfboard-related repo on GitHub
-(`edwardsp/surfboard`) is an Azure HPC benchmark with no geometry, no
-validation, and no documented methodology.
+I did not find another open-source surfboard fin CFD case that documents its
+geometry, validation and methodology, so this repo aims to be a reproducible
+reference.
 
 ## Quick start
 
@@ -93,7 +92,7 @@ A<sub>ref</sub> = 9 406 mm², l<sub>ref</sub> = 111.76 mm, ρ<sub>ref</sub> = 10
 > **Reproducibility note:** the table above is from a 12-rank parallel run.
 > The same case run in **serial** converges to Cl = 0.0435, Cd = 0.0200
 > (L/D = 2.18) at α = 5°. The ~13% difference is parallel-decomposition
-> scatter near separation onset — see [`docs/validation.md`](docs/validation.md).
+> scatter near separation onset; see [`docs/validation.md`](docs/validation.md).
 > For an exactly reproducible single-point value, run serial; see
 > [`results/serial_a5_reference.txt`](results/serial_a5_reference.txt).
 
@@ -113,7 +112,7 @@ A<sub>ref</sub> = 9 406 mm², l<sub>ref</sub> = 111.76 mm, ρ<sub>ref</sub> = 10
 
 **Honest caveats** (also in [`docs/methodology.md`](docs/methodology.md)):
 
-- Absolute Cₗ is conservative — fully-turbulent RANS at transitional
+- Absolute Cₗ is conservative. Fully-turbulent RANS at transitional
   Re (5.6×10⁵) without a γ–Re<sub>θ</sub> transition model typically
   under-predicts lift by 30–40 %.
 - Relative comparisons between fin variants are robust because both
@@ -182,14 +181,14 @@ openfoam-surf-fin/
 
 ## License
 
-MIT — see [LICENSE](LICENSE). The H4 dimensions referenced here are
+MIT, see [LICENSE](LICENSE). The H4 dimensions referenced here are
 public information from the FCS data sheet; no proprietary FCS data is
 distributed. The STL generator constructs an *interpretation* of those
 public specs, not the manufacturer file.
 
 ## Author
 
-Sahar Goudarzi — sgoudarzi.github.io · [LinkedIn](https://linkedin.com/in/sahargoudarzi)
+Sahar Goudarzi · sgoudarzi.github.io · [LinkedIn](https://linkedin.com/in/sahargoudarzi)
 
 Related repos:
 [nrel5mw-ami-openfoam](https://github.com/sgoudarzi/nrel5mw-ami-openfoam) ·
